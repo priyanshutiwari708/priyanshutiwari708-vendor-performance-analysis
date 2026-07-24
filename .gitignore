@@ -1,0 +1,26 @@
+# Large local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Windows temporary files
+Thumbs.db
+desktop.ini
+
+# Power BI temporary/recovery files
+~$*.pbix
+
+# Windows system files
+desktop.ini
+Thumbs.db
