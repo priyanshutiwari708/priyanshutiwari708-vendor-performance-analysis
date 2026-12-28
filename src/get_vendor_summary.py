@@ -3,6 +3,7 @@ import pandas as pd
 import logging
 from ingestion_db import ingest_db
 # Release v1.1 update
+#helooo
 logging.basicConfig(
     filename="logs/get_vendor_summary.log",
     level=logging.DEBUG,
