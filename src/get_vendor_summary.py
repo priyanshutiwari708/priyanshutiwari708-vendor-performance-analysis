@@ -4,6 +4,7 @@ import logging
 from ingestion_db import ingest_db
 # Release v1.1 update
 #helooo
+#hello2 
 logging.basicConfig(
     filename="logs/get_vendor_summary.log",
     level=logging.DEBUG,
