@@ -1,18 +1,29 @@
-name: Python Deployment Pipeline
+name: Enterprise Python CI/CD
 on:
   push:
     branches: [dev, uat, prod]
+
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check target environment config
-        run: cat project-config.yaml
-      - name: Verify src folder
-        run: ls -la src/
+
+      - name: Install dependencies
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Build Docker image
+        run: docker build -t vendor-analysis:${{ github.ref_name }}-${{ github.sha }} .
+
+      - name: Apply environment manifest
+        run: |
+          echo "Deploying to target environment:"
+          cat project-config.yaml
 

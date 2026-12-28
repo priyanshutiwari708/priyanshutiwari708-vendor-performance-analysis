@@ -1,2 +1,15 @@
-environment: prod
-version: 1.0.0
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vendor-performance-analysis
+  namespace: dev
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: app
+          image: vendor-analysis:v1.0.1
+          env:
+            - name: ENV
+              value: "dev"
