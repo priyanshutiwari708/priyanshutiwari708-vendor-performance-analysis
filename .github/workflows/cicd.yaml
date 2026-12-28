@@ -1,0 +1,17 @@
+name: Python Deployment Pipeline
+on:
+  push:
+    branches: [dev, uat, prod]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check target environment config
+        run: cat project-config.yaml
+      - name: Verify src folder
+        run: ls -la src/
